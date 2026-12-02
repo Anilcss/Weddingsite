@@ -39,6 +39,11 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": [
+              "*"
+            ]
+          },
           "configurations": {
             "production": {
               "buildTarget": "sushmitha-anil-invitation:build:production"
