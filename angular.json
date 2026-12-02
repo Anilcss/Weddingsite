@@ -41,7 +41,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "allowedHosts": [
-               ["weddingsite-production-b8afd03d.up.railway.app"]
+              "weddingsite-production-b8afd03d.up.railway.app"
             ]
           },
           "configurations": {
