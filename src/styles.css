@@ -1,0 +1,26 @@
+﻿:root {
+  --burg: #7b1428;
+  --burg2: #a42439;
+  --gold: #c99a4a;
+  --gold2: #f3d98f;
+  --cream: #fbf0dc;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f3e2c8;
+  font-family: 'Cormorant Garamond', serif;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,109 @@
+<audio #bg [src]="cfg.music" loop preload="auto"></audio>
+<main class="app" [class.exporting]="exportMode" [style.--ox]="ox()" [style.--oy]="oy()">
+
+  @if (page() > 0 && !opening()) {
+  <button class="chip chip-back" (click)="back()" aria-label="Back">‹</button>
+  }
+  @if (cfg.music && page() > 0) {
+  <button class="chip chip-music" [class.off]="!musicOn()" (click)="toggleMusic()" [attr.aria-label]="musicOn() ? 'Pause music' : 'Play music'">♪</button>
+  }
+
+  <!-- PAGE 1 · sealed envelope -->
+  @if (show(0)) {
+  <section class="page p0" [class.opening]="opening()" [style.z-index]="z(0)">
+    <div class="whole"></div>
+    <div class="flaps">
+      <div class="flap top"><div class="fimg"></div></div>
+      <div class="flap bot"><div class="fimg"></div></div>
+    </div>
+    <div class="burst"></div>
+    <div class="sparks">
+      @for (s of sparks; track $index) {
+      <i [style]="s"></i>
+      }
+    </div>
+    <button class="seal-hit" data-seal (click)="openSeal()" aria-label="Touch the golden seal to open"></button>
+    <p class="seal-hint">Touch the seal to open</p>
+  </section>
+  }
+
+  <!-- PAGE 2 · wedding of Sushmitha & Anil, falling petals -->
+  @if (show(1)) {
+  <section class="page p1" [class]="cls(1)" [style.z-index]="z(1)">
+    <div class="blur"></div>
+    <div class="frame">
+      <div class="art zoom"></div>
+      <button class="btn" data-next (click)="next($event)">View Events</button>
+    </div>
+    <div class="petals">
+      @for (p of petals; track $index) {
+      <i class="petal" [class]="'petal ' + p.kind" [style]="p.css"></i>
+      }
+    </div>
+  </section>
+  }
+
+  <!-- PAGE 3 · wedding events -->
+  @if (show(2)) {
+  <section class="page p2" [class]="cls(2)" [style.z-index]="z(2)">
+    <div class="blur"></div>
+    <div class="frame">
+      <div class="slice s1"></div>
+      <div class="slice s2"></div>
+      <div class="slice s3"></div>
+      <div class="slice s4"></div>
+      <div class="shimmer c1"></div>
+      <div class="shimmer c2"></div>
+      <button class="btn" data-next (click)="next($event)">Next</button>
+    </div>
+  </section>
+  }
+
+  <!-- PAGE 4 · swipeable gallery -->
+  @if (show(3)) {
+  <section class="page p3" [class]="cls(3)" [style.z-index]="z(3)">
+    <div class="blur"></div>
+    <div class="frame">
+      <div class="art"></div>
+      <div class="gallery" #gal data-gallery [attr.data-count]="count"
+           (pointerdown)="onDown($event)" (pointermove)="onMove($event)"
+           (pointerup)="onUp($event)" (pointercancel)="onUp($event, true)">
+        @for (s of slides(); track s.idx) {
+        <div class="g-slide" [class.moving]="animating()" [style.transform]="'translateX(calc(' + (s.pos * 100) + '% + ' + dragX() + 'px))'">
+          <img [src]="s.src" alt="Wedding photo" draggable="false">
+        </div>
+        }
+        @if (canSwipe) {
+        <button class="g-arrow l" (pointerdown)="$event.stopPropagation()" (click)="step(-1)" aria-label="Previous photo">‹</button>
+        <button class="g-arrow r" (pointerdown)="$event.stopPropagation()" (click)="step(1)" aria-label="Next photo">›</button>
+        <div class="g-dots">
+          @for (d of dots; track d) {
+          <span [class.on]="d === dot()"></span>
+          }
+        </div>
+        }
+      </div>
+      <button class="btn small" data-next (click)="next($event)">Venue Details</button>
+    </div>
+  </section>
+  }
+
+  <!-- PAGE 5 · venue -->
+  @if (show(4)) {
+  <section class="page p4" [class]="cls(4)" [style.z-index]="z(4)">
+    <div class="blur"></div>
+    <div class="frame">
+      <div class="art"></div>
+      <a class="map-hit" data-map [href]="cfg.mapsUrl" target="_blank" rel="noopener" aria-label="Open the venue in Maps"><span class="ring"></span></a>
+      <p class="v-name">{{ cfg.venueName }}</p>
+      <p class="v-city">{{ cfg.venueCity }}</p>
+      <a class="btn map-btn" [href]="cfg.mapsUrl" target="_blank" rel="noopener">Open in Maps ↗</a>
+      <p class="v-hint">Tap the pin or the button to open the map</p>
+      <button class="save-video" (click)="exportMp4()" [disabled]="exporting()">{{ exporting() ? 'Creating your video… (1–2 min)' : 'Save invitation as video ↧' }}</button>
+      @if (exportError()) {
+      <p class="v-error">{{ exportError() }}</p>
+      }
+    </div>
+  </section>
+  }
+</main>
